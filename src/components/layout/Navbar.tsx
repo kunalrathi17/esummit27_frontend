@@ -1,0 +1,17 @@
+import Link from "next/link";
+import { publicNavigation } from "@/config/navigation";
+
+export function Navbar() {
+  return (
+    <header className="border-b p-4">
+      <a href="#main" className="sr-only focus:not-sr-only">Skip to content</a>
+      <nav aria-label="Main navigation">
+        <ul className="flex flex-wrap gap-4">
+          {publicNavigation.map(({ href, label }) => (
+            <li key={href}><Link href={href}>{label}</Link></li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+  );
+}
