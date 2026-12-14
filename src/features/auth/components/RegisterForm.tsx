@@ -152,7 +152,7 @@ export function RegisterForm() {
             disabled={isSubmitting}
             className="rounded-full border-0 bg-[#F2B138] px-9 py-2.5 text-base font-bold text-neutral-900 transition hover:bg-[#e5a32b] disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {isSubmitting ? "Signing Up..." : "Sign Up"}
+            {isSubmitting ? "Registering..." : "Register"}
           </Button>
         </div>
       </form>

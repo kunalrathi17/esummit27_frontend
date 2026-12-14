@@ -13,7 +13,7 @@ export default function SignInPage({ callbackUrl }: SignInPageProps) {
     >
       <section
         aria-labelledby="sign-in-heading"
-        className="w-full max-w-md rounded-3xl border border-white/20 bg-neutral-900/45 px-7 py-10 text-center shadow-2xl backdrop-blur-md sm:px-10 sm:py-12"
+        className="w-full max-w-md rounded-3xl border border-white/20 bg-neutral-900/20 px-7 py-10 text-center shadow-2xl backdrop-blur-sm sm:px-10 sm:py-12"
       >
         <h1
           id="sign-in-heading"
@@ -31,7 +31,7 @@ export default function SignInPage({ callbackUrl }: SignInPageProps) {
               href="/register"
               className="font-semibold text-[#F2B138] no-underline hover:underline underline-offset-4"
             >
-              Sign-up
+              Register
             </Link>
           </p>
         </div>

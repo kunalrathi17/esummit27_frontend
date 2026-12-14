@@ -21,7 +21,7 @@ export function GoogleAuthButton({
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
 
-  const label = mode === "sign-in" ? "Sign in with Google" : "Sign up with Google";
+  const label = mode === "sign-in" ? "Sign in with Google" : "Register with Google";
 
   async function handleClick() {
     setIsLoading(true);

@@ -52,7 +52,7 @@ export async function continueWithGoogle(
 ): Promise<AuthResult> {
   await new Promise((resolve) => setTimeout(resolve, 400));
 
-  const action = mode === "sign-in" ? "Sign-in" : "Sign-up";
+  const action = mode === "sign-in" ? "Sign-in" : "Register";
   return {
     ok: false,
     error: `Google ${action} is not connected to a backend endpoint yet.`,
