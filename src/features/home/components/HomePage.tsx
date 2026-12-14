@@ -9,7 +9,6 @@ type ShutterState = "closed" | "opening" | "open";
 
 export default function HomePage() {
   const [shutterState, setShutterState] = useState<ShutterState>("closed");
-  const [soundEnabled, setSoundEnabled] = useState(true);
   const shutterAudio = useRef<HTMLAudioElement>(null);
   const homeHeading = useRef<HTMLHeadingElement>(null);
   const startButton = useRef<HTMLButtonElement>(null);
@@ -65,7 +64,7 @@ export default function HomePage() {
       return;
     }
     const audio = shutterAudio.current;
-    if (soundEnabled && audio) {
+    if (audio) {
       audio.currentTime = 0;
       audio.volume = 0.55;
       // Playback is tied to this user gesture; audio failure must not block entry.
@@ -85,7 +84,7 @@ export default function HomePage() {
   return (
     <>
       <CursorGlow />
-      <audio ref={shutterAudio} src="/audio/garage-opening.mp3" preload="auto" muted={!soundEnabled} aria-hidden="true" />
+      <audio ref={shutterAudio} src="/audio/garage-opening.mp3" preload="auto" aria-hidden="true" />
       <section className={styles.homePlaceholder} data-state={shutterState} aria-labelledby="home-heading" aria-hidden={shutterState !== "open"} inert={shutterState !== "open"}>
         <p className={styles.eyebrow}>IIIT Nagpur presents</p>
         <h1 id="home-heading" ref={homeHeading} tabIndex={-1}>E-Summit 2K27</h1>
@@ -99,19 +98,6 @@ export default function HomePage() {
       {shutterState !== "open" && (
         <div className={styles.shutterStage} data-state={shutterState} role="dialog" aria-modal="true" aria-label="Welcome to E-Summit 2K27" onKeyDown={keepFocusInIntro}>
           <div className={styles.shutterViewport}>
-            <button
-              className={styles.soundToggle}
-              type="button"
-              aria-pressed={soundEnabled}
-              aria-label={soundEnabled ? "Mute shutter sound" : "Enable shutter sound"}
-              onClick={() => setSoundEnabled((enabled) => !enabled)}
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-                <path d="M11 5 6 9H3v6h3l5 4V5Z" />
-                {soundEnabled ? <path d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" /> : <path d="m16 9 6 6m0-6-6 6" />}
-              </svg>
-              <span>Sound {soundEnabled ? "on" : "off"}</span>
-            </button>
             <div className={styles.roller} aria-hidden="true" />
             <div className={styles.shutter} onTransitionEnd={finishOpening}>
               <div className={styles.shutterTexture} aria-hidden="true" />

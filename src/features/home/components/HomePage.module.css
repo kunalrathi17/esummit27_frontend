@@ -214,7 +214,6 @@
 .titleFace {
   transform-origin: center;
   animation: titleZoom 1100ms cubic-bezier(.16, 1, .3, 1) 100ms backwards;
-  transition: transform 650ms cubic-bezier(.16, 1, .3, 1), text-shadow 650ms ease;
 }
 
 .year .titleFace { animation-delay: 220ms; }
@@ -223,39 +222,6 @@
   from { opacity: 0; transform: scale(.84) translateY(12px); }
   65% { opacity: 1; transform: scale(1.025) translateY(0); }
   to { opacity: 1; transform: scale(1) translateY(0); }
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .shutterStage[data-state="closed"] .introTitle:hover .titleFace {
-    transform: scale(1.035);
-    text-shadow: 11px 14px 2px #0008, 0 0 22px #e9ce9a26;
-  }
-}
-
-.soundToggle {
-  position: absolute;
-  z-index: 6;
-  right: clamp(20px, 3vw, 42px);
-  top: clamp(30px, 4vh, 46px);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 8px 14px;
-  border: 1px solid #eee3ce40;
-  border-radius: 999px;
-  background: #1d231ac9;
-  color: #eee3ce;
-  font-size: 12px;
-  cursor: pointer;
-  transition: background-color 180ms ease;
-}
-.soundToggle svg { width: 18px; height: 18px; }
-.soundToggle:hover { background: #353d2d; }
-.soundToggle:focus-visible { outline: 2px solid #e2ad76; outline-offset: 4px; }
-.shutterStage[data-state="opening"] .soundToggle {
-  opacity: 0;
-  pointer-events: none;
 }
 
 .welcome {
@@ -295,16 +261,22 @@
   line-height: 1.15;
   text-transform: uppercase;
   box-shadow: inset 0 1px 0 #ffffff26, 0 12px 24px #0005;
-  transition: background-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+  transition: filter 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
-.startButton:hover {
-  transform: translateY(-4px) scale(1.015);
-  background: #30342a;
-  box-shadow: inset 0 1px 0 #ffffff40, 0 15px 32px #0006, 0 0 24px #e3b76b25;
+@media (hover: hover) and (pointer: fine) {
+  .startButton:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.07);
+    box-shadow: inset 0 1px 0 #ffffff33, 0 14px 28px #0006;
+  }
 }
 
-.startButton:active { transform: translateY(0) scale(0.99); }
+.startButton:active {
+  transform: translateY(0) scale(0.985);
+  filter: brightness(0.93);
+  box-shadow: inset 0 2px 8px #0007, 0 6px 14px #0004;
+}
 
 .startButton:focus-visible,
 .homeLinks a:focus-visible {
@@ -339,7 +311,7 @@
   .titleFace,
   .year .titleFace { animation: none; transition: none; }
   .homePlaceholder h1 { transition: none; transform: none; }
-  .shutterStage[data-state="closed"] .introTitle:hover .titleFace { transform: none; }
+  .startButton:hover { transform: none; }
 }
 
 .roller {
