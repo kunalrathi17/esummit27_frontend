@@ -88,6 +88,11 @@
   background: linear-gradient(#151613 45%, rgba(21, 22, 19, 0));
   pointer-events: none;
   content: "";
+  animation: topMaskClear 540ms ease 1200ms forwards;
+}
+
+@keyframes topMaskClear {
+  to { opacity: 0; }
 }
 
 .shutterViewport {
@@ -97,6 +102,11 @@
   border-radius: 5px;
   perspective: 1200px;
   box-shadow: 0 0 0 1px #70726740, 0 24px 70px #0008;
+  transition: opacity 540ms ease 1240ms;
+}
+
+.shutterStage[data-state="opening"] .shutterViewport {
+  opacity: 0;
 }
 
 .cursorGlow {
