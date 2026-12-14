@@ -31,6 +31,12 @@ export default function HomePage() {
   }, [shutterState]);
 
   useEffect(() => {
+    if (shutterState === "open") return;
+    document.body.dataset.homeShutter = "active";
+    return () => { delete document.body.dataset.homeShutter; };
+  }, [shutterState]);
+
+  useEffect(() => {
     const audio = shutterAudio.current;
     return () => {
       if (fallbackTimer.current) clearTimeout(fallbackTimer.current);

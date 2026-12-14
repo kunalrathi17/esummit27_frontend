@@ -78,6 +78,18 @@
 
 .shutterStage[data-state="opening"] { background: transparent; }
 
+.shutterStage[data-state="opening"]::before {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 70px;
+  background: linear-gradient(#151613 45%, rgba(21, 22, 19, 0));
+  pointer-events: none;
+  content: "";
+}
+
 .shutterViewport {
   position: absolute;
   inset: clamp(10px, 2.2vw, 32px);
@@ -231,6 +243,10 @@
 .soundToggle svg { width: 18px; height: 18px; }
 .soundToggle:hover { background: #353d2d; }
 .soundToggle:focus-visible { outline: 2px solid #e2ad76; outline-offset: 4px; }
+.shutterStage[data-state="opening"] .soundToggle {
+  opacity: 0;
+  pointer-events: none;
+}
 
 .welcome {
   color: #1f2020;
