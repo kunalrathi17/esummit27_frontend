@@ -6,3 +6,20 @@
   a { @apply underline underline-offset-4; }
   :focus-visible { @apply outline-2 outline-offset-4; }
 }
+
+.site-navbar,
+.site-footer {
+  transition: opacity 360ms ease;
+}
+
+body[data-home-shutter="active"] .site-navbar,
+body[data-home-shutter="active"] .site-footer {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-navbar,
+  .site-footer { transition: none; }
+}
