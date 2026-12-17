@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type TransitionEvent }
 import Link from "next/link";
 import styles from "./HomePage.module.css";
 import { CursorGlow } from "./CursorGlow";
+import { ESummitLogo } from "./ESummitLogo";
 
 type ShutterState = "closed" | "opening" | "open";
 
@@ -104,9 +105,11 @@ export default function HomePage() {
               <div className={styles.shutterContent}>
                 <h1 className={styles.introTitle}>
                   <span className={styles.welcome}>WELCOME TO</span>
-                  <span className={styles.summit}><span className={styles.titleFace}>ESUMMIT</span></span>
-                  <span className={styles.year}><span className={styles.titleFace}>2K27</span></span>
+                  <span className="sr-only">ESUMMIT</span>
                 </h1>
+                <div className={styles.summit}>
+                  <ESummitLogo />
+                </div>
                 <button
                   autoFocus
                   ref={startButton}

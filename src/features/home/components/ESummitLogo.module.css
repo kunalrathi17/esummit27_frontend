@@ -1,0 +1,501 @@
+.logoWrap {
+  position: relative;
+  width: min(92vw, 900px);
+  max-width: 100%;
+  margin-top: clamp(0.15rem, 1vh, 0.5rem);
+  user-select: none;
+  animation: logoEntrance 1100ms cubic-bezier(0.16, 1, 0.3, 1) 140ms backwards;
+}
+
+@keyframes logoEntrance {
+  from {
+    opacity: 0;
+    transform: scale(0.84) translateY(12px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.025) translateY(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.logoSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.letter {
+  cursor: pointer;
+  outline: none;
+}
+
+.letterBody {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+/* ==================== E : Sliding Filing Drawers ==================== */
+.letterE .letterBody {
+  transform-origin: 50% 80%;
+}
+
+.drawerUpper,
+.drawerLower,
+.drawerRail,
+.drawerFilesUpper,
+.drawerFilesLower {
+  transition: transform 420ms cubic-bezier(0.22, 1.28, 0.36, 1);
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+}
+
+.drawerLower {
+  transition-delay: 55ms;
+}
+
+.drawerFilesUpper,
+.drawerFilesLower {
+  transform-origin: 50% 100%;
+  transition-duration: 480ms;
+}
+
+.letterE[data-active="true"] .letterBody {
+  transform: translateY(-4px);
+}
+
+.letterE[data-active="true"] .drawerRail {
+  transform: translateX(12px);
+}
+
+.letterE[data-active="true"] .drawerUpper {
+  transform: translate(26px, -3px);
+}
+
+.letterE[data-active="true"] .drawerLower {
+  transform: translate(34px, 3px);
+}
+
+.letterE[data-active="true"] .drawerFilesUpper {
+  animation: filesFanUpper 950ms cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
+}
+
+.letterE[data-active="true"] .drawerFilesLower {
+  animation: filesFanLower 1050ms cubic-bezier(0.22, 1, 0.36, 1) 90ms infinite alternate;
+}
+
+@keyframes filesFanUpper {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    transform: translateY(-5px) rotate(-2.5deg);
+  }
+}
+
+@keyframes filesFanLower {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    transform: translateY(-6px) rotate(2.5deg);
+  }
+}
+
+/* ==================== S : Springy Architectural Foundation ==================== */
+.letterS .letterBody {
+  transform-origin: 50% 100%;
+}
+
+.sBrackets {
+  opacity: 0;
+  transition: opacity 200ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transform: scale(0.92);
+}
+
+.letterS[data-active="true"] .sBrackets {
+  opacity: 1;
+  transform: scale(1.02);
+}
+
+.letterS[data-active="true"] .letterBody {
+  animation: sBounceSpring 1100ms cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+}
+
+@keyframes sBounceSpring {
+  0%, 100% {
+    transform: translateY(0) scaleX(1) scaleY(1);
+  }
+  15% {
+    transform: translateY(3px) scaleX(1.05) scaleY(0.93);
+  }
+  42% {
+    transform: translateY(-14px) scaleX(0.96) scaleY(1.05) rotate(-1.5deg);
+  }
+  65% {
+    transform: translateY(2px) scaleX(1.03) scaleY(0.95);
+  }
+  82% {
+    transform: translateY(-4px) scaleX(0.99) scaleY(1.01);
+  }
+}
+
+/* ==================== U : Working Tower Crane & Container ==================== */
+.craneMast {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.craneBoom {
+  transform-box: fill-box;
+  transform-origin: 17% 12%;
+}
+
+.craneTrolley {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+}
+
+.craneHoist {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+}
+
+.craneSwing {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+}
+
+.craneBeacon {
+  fill: #232527;
+  stroke: #1b1d1e;
+  stroke-width: 1.8;
+  transition: fill 180ms ease;
+}
+
+/* Sympathetic micro-jiggle on crane mast when S bounces beneath it */
+.letterU[data-s-active="true"] .craneMast,
+.letterU[data-s-active="true"] .craneBoom {
+  animation: craneSympatheticShake 1100ms ease infinite;
+}
+
+@keyframes craneSympatheticShake {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  15% {
+    transform: translateY(2px);
+  }
+  42% {
+    transform: translateY(-9px);
+  }
+  65% {
+    transform: translateY(1px);
+  }
+}
+
+.letterU[data-active="true"] .craneBeacon {
+  fill: #f4b43a;
+  animation: beaconFlash 650ms ease-in-out infinite alternate;
+}
+
+@keyframes beaconFlash {
+  from {
+    fill: #f4b43a;
+    opacity: 0.7;
+  }
+  to {
+    fill: #ffe07d;
+    opacity: 1;
+  }
+}
+
+.letterU[data-active="true"] .craneBoom {
+  animation: craneBoomFlex 2600ms ease-in-out infinite;
+}
+
+.letterU[data-active="true"] .craneTrolley {
+  animation: craneTrolleyTravel 2600ms cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.letterU[data-active="true"] .craneHoist {
+  animation: craneHoistLift 2600ms cubic-bezier(0.42, 0, 0.58, 1) infinite;
+}
+
+.letterU[data-active="true"] .craneSwing {
+  animation: craneLoadPendulum 2600ms ease-in-out infinite;
+}
+
+@keyframes craneBoomFlex {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(0.9deg);
+  }
+  60% {
+    transform: rotate(-0.5deg);
+  }
+  82% {
+    transform: rotate(0.6deg);
+  }
+}
+
+@keyframes craneTrolleyTravel {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  30% {
+    transform: translateX(-28px);
+  }
+  68% {
+    transform: translateX(15px);
+  }
+}
+
+@keyframes craneHoistLift {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  22% {
+    transform: translateY(-22px);
+  }
+  48% {
+    transform: translateY(-14px);
+  }
+  72% {
+    transform: translateY(-26px);
+  }
+  88% {
+    transform: translateY(4px);
+  }
+}
+
+@keyframes craneLoadPendulum {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  24% {
+    transform: rotate(4.2deg);
+  }
+  52% {
+    transform: rotate(-3.8deg);
+  }
+  76% {
+    transform: rotate(2.6deg);
+  }
+  90% {
+    transform: rotate(-1deg);
+  }
+}
+
+/* ==================== M & M : Stacked Boxes Jumping on Each Other ==================== */
+.letterM1 .letterBody,
+.letterM2 .letterBody {
+  transform-origin: 50% 100%;
+}
+
+/* Top M Box hovered: leaps up and lands back on Bottom M Box */
+.letterM1[data-active="true"] .letterBody {
+  animation: boxJumpOnTop 1250ms cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+}
+
+/* Bottom M Box reacts (compresses when top M launches & lands) */
+.letterM2[data-top-jumping="true"] .letterBody {
+  animation: boxBaseCushion 1250ms cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+}
+
+/* Bottom M Box hovered: pops upward and launches Top M Box into a bounce */
+.letterM2[data-active="true"] .letterBody {
+  animation: boxBottomHeave 1200ms cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+}
+
+.letterM1[data-bottom-heaving="true"] .letterBody {
+  animation: boxTopLaunched 1200ms cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+}
+
+@keyframes boxJumpOnTop {
+  0%, 100% {
+    transform: translateY(0) scaleX(1) scaleY(1) rotate(0deg);
+  }
+  12% {
+    transform: translateY(6px) scaleX(1.06) scaleY(0.91) rotate(0deg);
+  }
+  42% {
+    transform: translateY(-48px) scaleX(0.95) scaleY(1.07) rotate(-6deg);
+  }
+  56% {
+    transform: translateY(-42px) scaleX(0.97) scaleY(1.04) rotate(4deg);
+  }
+  78% {
+    transform: translateY(6px) scaleX(1.07) scaleY(0.9) rotate(0deg);
+  }
+  90% {
+    transform: translateY(-4px) scaleX(0.99) scaleY(1.02) rotate(0deg);
+  }
+}
+
+@keyframes boxBaseCushion {
+  0%, 100% {
+    transform: translateY(0) scaleX(1) scaleY(1);
+  }
+  12% {
+    transform: translateY(2px) scaleX(1.04) scaleY(0.94);
+  }
+  26% {
+    transform: translateY(-2px) scaleX(0.98) scaleY(1.02);
+  }
+  70% {
+    transform: translateY(0) scaleX(1) scaleY(1);
+  }
+  79% {
+    transform: translateY(4px) scaleX(1.06) scaleY(0.92);
+  }
+  91% {
+    transform: translateY(-2px) scaleX(0.99) scaleY(1.02);
+  }
+}
+
+@keyframes boxBottomHeave {
+  0%, 100% {
+    transform: translateY(0) scaleX(1) scaleY(1);
+  }
+  14% {
+    transform: translateY(4px) scaleX(1.05) scaleY(0.93);
+  }
+  34% {
+    transform: translateY(-10px) scaleX(0.97) scaleY(1.05);
+  }
+  65% {
+    transform: translateY(3px) scaleX(1.03) scaleY(0.95);
+  }
+}
+
+@keyframes boxTopLaunched {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  14% {
+    transform: translateY(6px) scaleX(1.04) scaleY(0.94);
+  }
+  44% {
+    transform: translateY(-42px) rotate(6deg) scale(1.02);
+  }
+  74% {
+    transform: translateY(5px) scaleX(1.05) scaleY(0.92) rotate(0deg);
+  }
+  88% {
+    transform: translateY(-3px) rotate(-1deg);
+  }
+}
+
+/* ==================== i : Bouncing & Flipping Pixel Dot ==================== */
+.iDot {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.iStem {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.letterI[data-active="true"] .iDot {
+  animation: iDotBounceFlip 1150ms cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+}
+
+.letterI[data-active="true"] .iStem {
+  animation: iStemSquash 1150ms cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+}
+
+@keyframes iDotBounceFlip {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  14% {
+    transform: translateY(10px) rotate(0deg) scaleX(1.1) scaleY(0.86);
+  }
+  46% {
+    transform: translateY(-44px) rotate(180deg) scale(1.04);
+  }
+  76% {
+    transform: translateY(12px) rotate(360deg) scaleX(1.12) scaleY(0.84);
+  }
+  90% {
+    transform: translateY(-4px) rotate(360deg) scale(1);
+  }
+}
+
+@keyframes iStemSquash {
+  0%, 100% {
+    transform: scaleX(1) scaleY(1);
+  }
+  14% {
+    transform: scaleX(1.06) scaleY(0.95);
+  }
+  46% {
+    transform: scaleX(0.98) scaleY(1.02);
+  }
+  76% {
+    transform: scaleX(1.08) scaleY(0.93);
+  }
+}
+
+/* ==================== T : Playful Heavy Balance Beam / Stamp ==================== */
+.letterT .letterBody {
+  transform-origin: 50% 100%;
+}
+
+.letterT[data-active="true"] .letterBody {
+  animation: tBeamTiltStamp 1200ms cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+}
+
+@keyframes tBeamTiltStamp {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg) scaleX(1) scaleY(1);
+  }
+  14% {
+    transform: translateY(4px) scaleX(1.05) scaleY(0.94);
+  }
+  36% {
+    transform: translateY(-16px) rotate(-6.5deg) scale(1.02);
+  }
+  58% {
+    transform: translateY(-10px) rotate(5.5deg) scale(1.01);
+  }
+  78% {
+    transform: translateY(5px) rotate(0deg) scaleX(1.06) scaleY(0.93);
+  }
+  90% {
+    transform: translateY(-3px) rotate(0deg) scale(1);
+  }
+}
+
+/* ==================== Reduced Motion ==================== */
+@media (prefers-reduced-motion: reduce) {
+  .logoWrap,
+  .letterBody,
+  .drawerUpper,
+  .drawerLower,
+  .drawerRail,
+  .drawerFilesUpper,
+  .drawerFilesLower,
+  .craneMast,
+  .craneBoom,
+  .craneTrolley,
+  .craneHoist,
+  .craneSwing,
+  .craneBeacon,
+  .iDot,
+  .iStem {
+    animation: none !important;
+    transition: none !important;
+  }
+}
