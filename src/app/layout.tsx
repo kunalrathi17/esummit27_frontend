@@ -1,6 +1,21 @@
 import type { Metadata } from "next";
+import { Anton, Archivo_Black } from "next/font/google";
 import { site } from "@/config/site";
 import "./globals.css";
+
+const archivoBlack = Archivo_Black({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-welcome",
+  display: "swap",
+});
+
+const anton = Anton({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-cta",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.origin),
@@ -12,5 +27,9 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  return <html lang="en"><body>{children}</body></html>;
+  return (
+    <html lang="en" className={`${archivoBlack.variable} ${anton.variable}`}>
+      <body>{children}</body>
+    </html>
+  );
 }
